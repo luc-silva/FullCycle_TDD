@@ -192,4 +192,17 @@ describe("BookingService", () => {
       "Reserva não encontrada."
     );
   });
+
+  it("deve retornar erro ao tentar cancelar uma reserva que não existe", async () => {
+    const bookingIdMock = "non-existent-booking-id";
+
+    const spyFindById = jest.spyOn(fakeBookingRepository, "findById");
+
+    await expect(() => bookingService.cancelBooking(bookingIdMock)).rejects.toThrow(
+      "Reserva não encontrada."
+    );
+    expect(spyFindById).toHaveBeenCalledWith(bookingIdMock);
+    expect(spyFindById).toHaveBeenCalledTimes(1);
+    spyFindById.mockRestore();
+  })
 });
