@@ -20,6 +20,10 @@ export class Property {
     this.name = name;
     this.description = description;
     this.maxGuests = maxGuests;
+
+    if (basePricePerNight <= 0) {
+      throw new Error("O preço base por noite deve ser maior que zero");
+    }
     this.basePricePerNight = basePricePerNight;
   }
 
